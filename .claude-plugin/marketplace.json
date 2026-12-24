@@ -1,0 +1,12 @@
+{
+  "name": "claude-cowboy-mascot",
+  "metadata": { "description": "An interactive terminal mascot for Claude Code." },
+  "owner": { "name": "muradhub" },
+  "plugins": [
+    {
+      "name": "cowboy-spinner",
+      "description": "An interactive cowboy mascot beside the Claude Code prompt.",
+      "source": "./cowboy-spinner"
+    }
+  ]
+}

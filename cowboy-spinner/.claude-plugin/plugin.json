@@ -1,0 +1,6 @@
+{
+  "name": "cowboy-spinner",
+  "version": "0.1.0",
+  "description": "An interactive cowboy mascot beside the Claude Code prompt.",
+  "author": { "name": "muradhub" }
+}

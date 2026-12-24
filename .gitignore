@@ -1,0 +1,7 @@
+.claude/
+.claude.json
+.env
+.env.*
+*.log
+__pycache__/
+.venv/
