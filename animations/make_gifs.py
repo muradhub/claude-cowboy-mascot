@@ -170,25 +170,32 @@ def at(frames, t):
         t -= ms
     return REST
 
-def write_preview():
+def write_sheet(animations, filename, columns):
     from PIL import Image
 
+    sheet = []
+    step = 80
+    duration = max(sum(ms for _, ms in frames) for _, frames in animations.values()) + 500
+    for time in range(0, duration, step):
+        tiles = [draw(at(frames, time), f'{name[:2]}  {label}') for name, (label, frames) in animations.items()]
+        width, height = tiles[0].size
+        tile_rows = (len(tiles) + columns - 1) // columns
+        canvas = Image.new('RGB', (columns * (width + 10) + 10, tile_rows * (height + 10) + 10), '#3a3a3a')
+        for index, tile in enumerate(tiles):
+            canvas.paste(tile, (10 + index % columns * (width + 10), 10 + index // columns * (height + 10)))
+        sheet.append(canvas)
+    save(f'{OUT}/{filename}', sheet, step)
+
+
+def write_preview():
     for name, (_, frames) in A.items():
         for frame, _ in frames:
             check(name, frame)
 
-    sheet = []
-    step = 80
-    duration = max(sum(ms for _, ms in frames) for _, frames in A.values()) + 500
-    for time in range(0, duration, step):
-        tiles = [draw(at(frames, time), f'{name[:2]}  {label}') for name, (label, frames) in A.items()]
-        width, height = tiles[0].size
-        tile_rows = (len(tiles) + 3) // 4
-        canvas = Image.new('RGB', (4 * (width + 10) + 10, tile_rows * (height + 10) + 10), '#3a3a3a')
-        for index, tile in enumerate(tiles):
-            canvas.paste(tile, (10 + index % 4 * (width + 10), 10 + index // 4 * (height + 10)))
-        sheet.append(canvas)
-    save(f'{OUT}/all_animations.gif', sheet, step)
+    featured = ('01_spin', '04_wave', '06_jump', '08_sleep', '12_cowboy_hat',
+                '13_santa_hat', '16_snowflake_catch', '17_lasso_loop', '18_tumbleweed', '19_quick_math')
+    write_sheet(A, 'all_animations.gif', 4)
+    write_sheet({name: A[name] for name in featured}, 'preview.gif', 5)
 
 
 if __name__ == '__main__':

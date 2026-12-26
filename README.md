@@ -2,7 +2,9 @@
 
 An interactive mascot that stays at the bottom right of the Claude Code terminal, above the prompt. It appears while Claude is working or idle and plays one of 17 animations after 30–60 seconds at rest.
 
-![Preview of the 17 idle animations](animations/all_animations.gif)
+![Preview of 10 idle animations](animations/preview.gif)
+
+[View all 17 animations](animations/all_animations.gif)
 
 ## Install
 
@@ -29,7 +31,7 @@ To try a local checkout for a single session, run `claude --plugin-dir ./cowboy-
 
 - Edit the poses and timing in `animations/make_gifs.py`.
 - From the repository root, regenerate the terminal frames with `python animations/export_frames.py cowboy-spinner/hooks/frames.ts`. The export uses only Python's standard library.
-- To refresh the preview GIFs, install Pillow with `python -m pip install Pillow` and run `python animations/make_gifs.py`. Commit the updated `animations/all_animations.gif`.
+- To refresh the preview GIFs, install Pillow with `python -m pip install Pillow` and run `python animations/make_gifs.py`. Commit the updated `animations/preview.gif` and `animations/all_animations.gif`.
 - Edit the petting poses and particle colors in `cowboy-spinner/hooks/pet.ts`.
 - Run `claude plugin test ./cowboy-spinner` before sharing changes.
 
