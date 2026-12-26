@@ -94,7 +94,7 @@ A['13_santa_hat'] = ('Santa Hat', [
 
 
 ICE = '#a8dafe'
-A['16_snowflake_catch'] = ('Snowflake Catch', [(REST, 250)]
+A['14_snowflake_catch'] = ('Snowflake Catch', [(REST, 250)]
     + [(pose(eyes=eyes, glyphs=[(x, y, '✳', ICE), (0, speck, '·', COL['W']), (12, 2, '·', ICE)]), 230)
        for x, y, eyes, speck in [(11, 0, (6, 13), 0), (9, 0, (6, 13), 1), (8, 0, (6, 13), 2),
                                 (7, 1, (5, 12), 3), (6, 1, (5, 12), 4)]]
@@ -107,13 +107,13 @@ LASSO_LOOPS = [
     (8, ('...TTTTTT...', '.TT......TT.', '..TTTTTTTT..', '..........T.')),
     (10, ('..TTTTTT..', '.T......T.', '..TTTTTT..', '.......T..')),
 ]
-A['17_lasso_loop'] = ('Lasso Loop', [(REST, 200), (pose(R='high', glyphs=[(10, 1, '○', COL['T'])]), 200)]
+A['15_lasso_loop'] = ('Lasso Loop', [(REST, 200), (pose(R='high', glyphs=[(10, 1, '○', COL['T'])]), 200)]
     + [(pose(R='out', extra=pixels(x, -4, loop)), 150) for x, loop in LASSO_LOOPS * 3]
     + [(pose(R='out', glyphs=[(11, 1, '╱', COL['T']), (12, 0, '○', COL['T'])]), 230),
        (pose(R='up', glyphs=[(10, 1, '◦', COL['T'])]), 150), (pose(smile=True), 450), (REST, 250)])
 
 
-A['18_tumbleweed'] = ('Tumbleweed', [(REST, 250)]
+A['16_tumbleweed'] = ('Tumbleweed', [(REST, 250)]
     + [(pose(dy=height, L='up' if height else 'mid', eyes=(6, 13) if x > 6 else (4, 11),
              glyphs=[(x, 4, '◉' if x % 2 else '⊛', COL['T'])]), 130)
        for x, height in zip(range(12, -1, -1), (0, 0, 0, -1, -2, -2, -2, -2, -2, -1, 0, 0, 0))]
@@ -125,7 +125,7 @@ def equation(text, answer=False):
             for x, ch in enumerate(text) if ch != ' ']
 
 
-A['19_quick_math'] = ('Quick Math', [
+A['17_quick_math'] = ('Quick Math', [
     (REST, 250), (pose(eyes=(4, 11), glyphs=equation('2')), 200),
     (pose(glyphs=equation('2 + 3')), 300),
     (pose(eyes=(6, 13), glyphs=equation('2 + 3 = ?')), 500),
@@ -170,14 +170,16 @@ def at(frames, t):
         t -= ms
     return REST
 
-def write_sheet(animations, filename, columns):
+def write_sheet(animations, filename, columns, *, show_ids=False):
     from PIL import Image
 
+    sequences = [(f'{name[:2]}  {label}' if show_ids else label, frames)
+                 for name, (label, frames) in animations.items()]
     sheet = []
     step = 80
-    duration = max(sum(ms for _, ms in frames) for _, frames in animations.values()) + 500
+    duration = max(sum(ms for _, ms in frames) for _, frames in sequences) + 500
     for time in range(0, duration, step):
-        tiles = [draw(at(frames, time), f'{name[:2]}  {label}') for name, (label, frames) in animations.items()]
+        tiles = [draw(at(frames, time), label) for label, frames in sequences]
         width, height = tiles[0].size
         tile_rows = (len(tiles) + columns - 1) // columns
         canvas = Image.new('RGB', (columns * (width + 10) + 10, tile_rows * (height + 10) + 10), '#3a3a3a')
@@ -193,8 +195,8 @@ def write_preview():
             check(name, frame)
 
     featured = ('01_spin', '04_wave', '06_jump', '08_sleep', '12_cowboy_hat',
-                '13_santa_hat', '16_snowflake_catch', '17_lasso_loop', '18_tumbleweed', '19_quick_math')
-    write_sheet(A, 'all_animations.gif', 4)
+                '13_santa_hat', '14_snowflake_catch', '15_lasso_loop', '16_tumbleweed', '17_quick_math')
+    write_sheet(A, 'all_animations.gif', 4, show_ids=True)
     write_sheet({name: A[name] for name in featured}, 'preview.gif', 5)
 
 
