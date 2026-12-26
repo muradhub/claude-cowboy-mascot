@@ -19,6 +19,22 @@ In Claude Code, run `/tui fullscreen` if needed. The mascot requires a Claude Co
 
 To try a local checkout for a single session, run `claude --plugin-dir ./cowboy-spinner` from the repository root.
 
+## Disable or re-enable
+
+To turn off the mascot while keeping it installed, run this in your terminal.
+
+```sh
+claude plugin disable cowboy-spinner@claude-cowboy-mascot
+```
+
+To turn the mascot back on, run the following command.
+
+```sh
+claude plugin enable cowboy-spinner@claude-cowboy-mascot
+```
+
+Restart Claude Code after either command.
+
 ## Interactions
 
 - **Click the mascot** to make it purr, hop, and scatter stars and hearts.
