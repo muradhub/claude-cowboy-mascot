@@ -26,7 +26,7 @@ test('with no room he is left out', async $ => {
 })
 
 test('every animation names frames that exist and fit his box', async () => {
-  expect(ANIMATIONS.length).toBe(16)
+  expect(ANIMATIONS.length).toBe(17)
   for (const [, steps] of ANIMATIONS) for (const [frame] of steps) expect(FRAMES[frame]).toBeDefined()
   for (const frame of FRAMES) {
     expect(frame.length).toBe(ROWS)

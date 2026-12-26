@@ -1,8 +1,8 @@
 # Claude Cowboy Mascot
 
-An interactive mascot that stays at the bottom right of the Claude Code terminal, above the prompt. It appears while Claude is working or idle and plays one of 16 animations after 30–60 seconds at rest.
+An interactive mascot that stays at the bottom right of the Claude Code terminal, above the prompt. It appears while Claude is working or idle and plays one of 17 animations after 30–60 seconds at rest.
 
-![Preview of the 16 idle animations](animations/all_animations.gif)
+![Preview of the 17 idle animations](animations/all_animations.gif)
 
 ## Install
 

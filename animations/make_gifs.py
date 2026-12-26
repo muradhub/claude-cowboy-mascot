@@ -120,6 +120,22 @@ A['18_tumbleweed'] = ('Tumbleweed', [(REST, 250)]
     + [(pose(eyes=(4, 11), glyphs=[(0, 4, '·', COL['T'])]), 250), (pose(smile=True), 400), (REST, 250)])
 
 
+def equation(text, answer=False):
+    return [(2 + x, 0, ch, '#86f4cc' if answer and ch == '5' else '#eee7dc')
+            for x, ch in enumerate(text) if ch != ' ']
+
+
+A['19_quick_math'] = ('Quick Math', [
+    (REST, 250), (pose(eyes=(4, 11), glyphs=equation('2')), 200),
+    (pose(glyphs=equation('2 + 3')), 300),
+    (pose(eyes=(6, 13), glyphs=equation('2 + 3 = ?')), 500),
+    (pose(squash=True, glyphs=equation('2 + 3 =')), 150),
+    (pose(dy=-1, L='up', R='up', glyphs=equation('2 + 3 = 5', answer=True)), 190),
+    (pose(smile=True, glyphs=equation('2 + 3 = 5', answer=True)), 650),
+    (REST, 250),
+])
+
+
 def check(name, frame):
     g, gl = frame
     for y in range(0, GH, 2):
