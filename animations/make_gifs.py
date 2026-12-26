@@ -7,6 +7,7 @@ OX, OY = 4, 4                  # even, so his cells are the terminal's
 PW, PH = 10, 20
 BG = '#1e1e1e'
 COL = {'C': '#d77757', 'K': '#000000', 'S': '#8f4a36', 'D': '#6b4430', 'M': '#8f5540', 'L': '#c08058'}
+COL.update({'R': '#df4d57', 'W': '#f0e7d5', 'Y': '#f7cb66', 'T': '#daa574'})
 
 @lru_cache
 def preview_font(name, size, fallback):
@@ -73,6 +74,51 @@ def hat(up=0):
 A['12_cowboy_hat'] = ('Cowboy hat', [(REST, 200), (pose(extra=hat(2)), 110), (pose(extra=hat(1)), 110), (pose(extra=hat(), L='down', R='down'), 130), (pose(extra=hat()), 500),
     (pose(extra=hat(), R='up'), 160), (pose(extra=hat(1), R='up', smile=True), 700), (pose(extra=hat(), R='up', smile=True), 160), (pose(extra=hat(), smile=True), 900),
     (pose(extra=hat(1)), 110), (pose(extra=hat(2)), 110)])
+
+def pixels(x, y, drawing):
+    return [(x + column, y + row, color) for row, line in enumerate(drawing)
+            for column, color in enumerate(line) if color != '.']
+
+
+SANTA_HAT = ('....RRRR..WW', '..RRRRRRRRWW', 'RRRRRRRRRR..', 'WWWWWWWWWW..')
+A['13_santa_hat'] = ('Santa Hat', [
+    (REST, 250),
+    (pose(extra=pixels(4, -6, SANTA_HAT), eyes=(6, 13)), 200),
+    (pose(extra=pixels(4, -4, SANTA_HAT), squash=True), 150),
+    (pose(extra=pixels(4, -4, SANTA_HAT), L='up', smile=True), 350),
+    (pose(extra=pixels(4, -4, SANTA_HAT), smile=True,
+          glyphs=[(2, 0, '✦', COL['Y']), (11, 1, '✧', COL['W'])]), 400),
+    (pose(extra=pixels(4, -4, SANTA_HAT), smile=True), 500),
+    (pose(extra=pixels(4, -6, SANTA_HAT), L='up'), 150), (REST, 250),
+])
+
+
+ICE = '#a8dafe'
+A['16_snowflake_catch'] = ('Snowflake Catch', [(REST, 250)]
+    + [(pose(eyes=eyes, glyphs=[(x, y, '✳', ICE), (0, speck, '·', COL['W']), (12, 2, '·', ICE)]), 230)
+       for x, y, eyes, speck in [(11, 0, (6, 13), 0), (9, 0, (6, 13), 1), (8, 0, (6, 13), 2),
+                                (7, 1, (5, 12), 3), (6, 1, (5, 12), 4)]]
+    + [(pose(eyes=(), shut=(5, 12), L='up', R='up', glyphs=[(6, 1, '·', ICE)]), 200),
+       (pose(smile=True), 600), (REST, 250)])
+
+
+LASSO_LOOPS = [
+    (12, ('..TTTT..', '.T....T.', '..TTTT..', '....T...')),
+    (8, ('...TTTTTT...', '.TT......TT.', '..TTTTTTTT..', '..........T.')),
+    (10, ('..TTTTTT..', '.T......T.', '..TTTTTT..', '.......T..')),
+]
+A['17_lasso_loop'] = ('Lasso Loop', [(REST, 200), (pose(R='high', glyphs=[(10, 1, '○', COL['T'])]), 200)]
+    + [(pose(R='out', extra=pixels(x, -4, loop)), 150) for x, loop in LASSO_LOOPS * 3]
+    + [(pose(R='out', glyphs=[(11, 1, '╱', COL['T']), (12, 0, '○', COL['T'])]), 230),
+       (pose(R='up', glyphs=[(10, 1, '◦', COL['T'])]), 150), (pose(smile=True), 450), (REST, 250)])
+
+
+A['18_tumbleweed'] = ('Tumbleweed', [(REST, 250)]
+    + [(pose(dy=height, L='up' if height else 'mid', eyes=(6, 13) if x > 6 else (4, 11),
+             glyphs=[(x, 4, '◉' if x % 2 else '⊛', COL['T'])]), 130)
+       for x, height in zip(range(12, -1, -1), (0, 0, 0, -1, -2, -2, -2, -2, -2, -1, 0, 0, 0))]
+    + [(pose(eyes=(4, 11), glyphs=[(0, 4, '·', COL['T'])]), 250), (pose(smile=True), 400), (REST, 250)])
+
 
 def check(name, frame):
     g, gl = frame
